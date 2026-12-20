@@ -181,7 +181,7 @@ function renderApp(): void {
   </div>
   <aside class="cl-hero-why" aria-label="Why it matters">
     <span class="cl-hero-why-label">WHY IT MATTERS</span>
-    <p class="cl-hero-why-text">Quantum computers already exist. Q-Day would require one powerful and reliable enough to compromise deployed public-key signatures. Combining classical and post-quantum signatures protects against signing a new message after one component is broken, provided the other remains secure and the prehash remains collision resistant.</p>
+    <p class="cl-hero-why-text">Quantum computers exist today. Fault tolerance controls errors. Q-Day for signatures would mean a quantum computer could forge signatures under real public keys in a practical time. Combining classical and post-quantum signatures protects against signing a new message after one component is broken, provided the other remains secure and the prehash remains collision resistant.</p>
   </aside>
 </header>
 
