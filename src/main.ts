@@ -181,7 +181,7 @@ function renderApp(): void {
   </div>
   <aside class="cl-hero-why" aria-label="Why it matters">
     <span class="cl-hero-why-label">WHY IT MATTERS</span>
-    <p class="cl-hero-why-text">Signatures made today may need to verify for decades, well past the arrival of quantum computers. Combining classical and post-quantum signatures protects against signing a new message after one component is broken, provided the other remains secure and the prehash remains collision resistant.</p>
+    <p class="cl-hero-why-text">Quantum computers already exist. Q-Day would require one powerful and reliable enough to compromise deployed public-key signatures. Combining classical and post-quantum signatures protects against signing a new message after one component is broken, provided the other remains secure and the prehash remains collision resistant.</p>
   </aside>
 </header>
 
@@ -425,15 +425,15 @@ function renderApp(): void {
 
   <aside class="why-shor" aria-label="Why Shor's algorithm breaks one algorithm but not the other">
     <p class="why-shor-lead">
-      <strong>Why does a quantum computer break Ed25519 but not ML-DSA-65?</strong>
+      <strong>Why does the Q-Day scenario treat Ed25519 and ML-DSA-65 differently?</strong>
       Because they rest on different math. Ed25519&rsquo;s security comes from the
       <span class="ed">elliptic-curve discrete-log problem</span>, which
       <a href="https://en.wikipedia.org/wiki/Shor%27s_algorithm" target="_blank" rel="noreferrer">Shor&rsquo;s algorithm</a>
-      solves efficiently on a large quantum computer — so a CRQC (a
-      <em>cryptographically-relevant quantum computer</em>) forges it. ML-DSA-65 rests on
+      could solve on a sufficiently large, fault-tolerant machine. That is the
+      <em>cryptographically relevant quantum computer</em> (CRQC) this scenario assumes. ML-DSA-65 rests on
       <span class="pq">module-lattice problems</span>, for which <em>no</em> efficient
       quantum attack is known. That asymmetry is the entire reason for pairing these two:
-      the classical half fails to quantum, the PQ half is expected to survive it.
+      the scenario assumes Ed25519 fails while ML-DSA-65 still holds.
     </p>
     <details class="why-shor-more">
       <summary>A bit more depth</summary>
@@ -472,7 +472,7 @@ function renderApp(): void {
   </div>
 
   <div class="scenario">
-    <h3 style="color:var(--ed-color)">Scenario 2 — Quantum Computer Arrives</h3>
+    <h3 style="color:var(--ed-color)">Scenario 2 — Q-Day for Ed25519</h3>
     <p class="timeline">Timeline: 2035. CRQC operational. Shor's algorithm breaks Ed25519.</p>
     <div class="btn-row">
       <button class="btn btn-ed" id="sim-quantum-break" disabled aria-disabled="true">Simulate Quantum Break</button>
@@ -549,7 +549,7 @@ X.509 baseline: id-MLDSA65-Ed25519-SHA512 (LAMPS draft-16)</pre>
 
   <p class="narrative" style="margin-bottom:1rem">
     <strong>The 25-year threat model:</strong> Data signed today may need to verify authenticity
-    in 2035, 2040, or 2050. A quantum computer could exist by then. Composite signatures ensure
+    in 2035, 2040, or 2050. A sufficiently large, fault-tolerant quantum computer could threaten Ed25519 by then. The aim is
     that even if <em>one</em> algorithm falls — classically or via quantum — your signatures
     remain valid under the other.
   </p>
