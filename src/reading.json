@@ -1,0 +1,26 @@
+[
+  {
+    "label": "Composite ML-DSA profile",
+    "citation": "M. Ounsworth, J. Gray, M. Pala, J. Klaußner, S. Fluhrer. Composite Module-Lattice-Based Digital Signature Algorithm (ML-DSA) for Use in X.509 Public Key Infrastructure. RFC 10073, RFC Editor, 2026.",
+    "doi": "10.17487/RFC10073",
+    "catalogId": "CL30824",
+    "checkedUtc": "2026-12-21",
+    "note": "The published composite signature profile referenced by the lab."
+  },
+  {
+    "label": "ML-DSA component",
+    "citation": "National Institute of Standards and Technology (US). Module-lattice-based digital signature standard. FIPS 204, National Institute of Standards and Technology (U.S.), 2024.",
+    "doi": "10.6028/NIST.FIPS.204",
+    "catalogId": "CL11488",
+    "checkedUtc": "2026-12-21",
+    "note": "The defining standard for the module-lattice signature component."
+  },
+  {
+    "label": "Ed25519 component",
+    "citation": "S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017.",
+    "doi": "10.17487/RFC8032",
+    "catalogId": "CL18623",
+    "checkedUtc": "2026-12-21",
+    "note": "The signature-function and encoding reference for the classical component."
+  }
+]
