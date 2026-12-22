@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T13:08:52.808452+00:00",
+  "checkedUtc": "2026-12-22T02:02:43.364454+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -54,6 +54,63 @@
       "crossrefPages": null,
       "officialSource": "https://www.rfc-editor.org/info/rfc8032",
       "crossrefSource": "https://api.crossref.org/works/10.17487/RFC8032"
+    },
+    {
+      "doi": "10.6028/NIST.FIPS.180-4",
+      "crossrefDoi": "10.6028/nist.fips.180-4",
+      "title": "Secure Hash Standard (SHS)",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "editors": [],
+      "year": 2015,
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "citation": "National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015.",
+      "officialSource": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.180-4",
+      "catalogId": "CL18621",
+      "checkedUtc": "2026-12-22T02:02:43.364424+00:00",
+      "catalogRowAtCheck": 43654,
+      "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
     }
-  ]
+  ],
+  "catalogSelection": {
+    "checkedUtc": "2026-12-22T02:02:43.364450+00:00",
+    "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+    "records": [
+      {
+        "doi": "10.17487/RFC10073",
+        "catalogId": "CL30824",
+        "catalogRowAtCheck": 57151,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Current catalog title and author identity matched to the separately verified published RFC 10073 and DOI; the catalog DOI field is empty. The lab’s implementation baseline is separately scoped.",
+        "selectionReason": "The published composite signature profile referenced by the lab."
+      },
+      {
+        "doi": "10.6028/NIST.FIPS.204",
+        "catalogId": "CL11488",
+        "catalogRowAtCheck": 35054,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Current Master Catalog DOI matched to the published work; catalog and publisher PDF byte equivalence is not inferred.",
+        "selectionReason": "The defining standard for the module-lattice signature component."
+      },
+      {
+        "doi": "10.17487/RFC8032",
+        "catalogId": "CL18623",
+        "catalogRowAtCheck": 43656,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "The signature-function and encoding reference for the classical component."
+      },
+      {
+        "doi": "10.6028/NIST.FIPS.180-4",
+        "catalogId": "CL18621",
+        "catalogRowAtCheck": 43654,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "Defines SHA-512, used for the message prehash in this lab’s documented composite-signature representative. The composite profile separately determines its prefix, algorithm label, context framing and component verification rules."
+      }
+    ]
+  },
+  "enrichmentScope": "Minimum-four current catalog work selection for construction foundations and secure implementation components. Defining publications and normative standards selected for their actual layer; historical transform/tree papers do not certify custom compositions or add scientific acceptance credit."
 }
