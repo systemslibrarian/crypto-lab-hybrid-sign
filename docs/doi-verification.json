@@ -72,6 +72,82 @@
       "checkedUtc": "2026-12-22T02:02:43.364424+00:00",
       "catalogRowAtCheck": 43654,
       "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
+    },
+    {
+      "catalogId": "EP2017-0460",
+      "doi": "10.1007/978-3-319-59879-6_22",
+      "title": "Transitioning to a Quantum-Resistant Public Key Infrastructure",
+      "authors": [
+        "Nina Bindel",
+        "Udyani Herath",
+        "Matthew McKague",
+        "Douglas Stebila"
+      ],
+      "year": 2017,
+      "venue": "Post-Quantum Cryptography – PQCrypto 2017",
+      "publisher": "Springer",
+      "pages": "384–405",
+      "citation": "N. Bindel, U. Herath, M. McKague, D. Stebila. Transitioning to a Quantum-Resistant Public Key Infrastructure. Post-Quantum Cryptography – PQCrypto 2017, Springer, 2017, pp. 384–405.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-319-59879-6_22",
+      "abstractNote": "Title, year and first author match the Master Catalog row. OpenAlex holds no abstract for this DOI; the note keeps to the catalog row (post-quantum migration, X.509) and to the OpenAlex abstract of 10.1109/iaecst64597.2024.11117218, which builds its scheme on the hybrid signature combiner proposed by Bindel et al.",
+      "abstractSource": "https://api.openalex.org/works/doi:10.1109/iaecst64597.2024.11117218"
+    },
+    {
+      "catalogId": "ARX-quant-ph-9508027v2",
+      "doi": "10.1137/S0097539795293172",
+      "title": "Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer",
+      "authors": [
+        "Peter W. Shor"
+      ],
+      "year": 1997,
+      "venue": "SIAM Journal on Computing 26(5)",
+      "publisher": "Society for Industrial and Applied Mathematics",
+      "pages": "1484–1509",
+      "citation": "P. W. Shor. Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. SIAM Journal on Computing 26(5), 1997, pp. 1484–1509.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1137/S0097539795293172",
+      "bibliographicDiscrepancy": "The catalog row (arXiv quant-ph/9508027v2) dates the paper 1996 and carries this journal DOI; OpenAlex dates the SIAM journal version 1997. Title and author match. The note follows the OpenAlex abstract."
+    },
+    {
+      "catalogId": "CL5209",
+      "doi": "10.1103/j3xf-bw18",
+      "title": "Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations",
+      "authors": [
+        "Ryan Babbush",
+        "Adam Zalcman",
+        "Craig Gidney",
+        "Michael Broughton",
+        "Tanuj Khattar",
+        "Hartmut Neven",
+        "Thiago Bergamaschi",
+        "Justin Drake",
+        "Dan Boneh"
+      ],
+      "year": 2026,
+      "venue": "PRX Quantum 7(3), 031001",
+      "publisher": "American Physical Society",
+      "citation": "R. Babbush, A. Zalcman, C. Gidney, M. Broughton, T. Khattar, H. Neven, T. Bergamaschi, J. Drake, D. Boneh. Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations. PRX Quantum 7(3), 031001, 2026.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1103/j3xf-bw18",
+      "abstractNote": "Title, year and first author match the Master Catalog row. The note follows the OpenAlex abstract (secp256k1, at most 1,200 or 1,450 logical qubits, minutes with fewer than half a million physical qubits at 10^-3 error rates)."
+    },
+    {
+      "catalogId": "CL196",
+      "doi": "10.1007/978-3-032-25317-0_8",
+      "title": "Bird of Prey: Practical Signature Combiners Preserving Strong Unforgeability",
+      "authors": [
+        "Jonas Janneck"
+      ],
+      "year": 2026,
+      "venue": "Advances in Cryptology – EUROCRYPT 2026",
+      "publisher": "Springer",
+      "pages": "222–250",
+      "citation": "J. Janneck. Bird of Prey: Practical Signature Combiners Preserving Strong Unforgeability. Advances in Cryptology – EUROCRYPT 2026, Springer, 2026, pp. 222–250.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-032-25317-0_8",
+      "bibliographicDiscrepancy": "The catalog row dates the paper 2025 (IACR ePrint 2025/1844) and carries this DOI with venue EUROCRYPT 2026; OpenAlex dates the published version 2026. Title and author match.",
+      "abstractNote": "OpenAlex holds no abstract for this DOI or for a preprint version, and none of the works citing it describes it in an abstract; the note keeps to what the title states (practical signature combiners that preserve strong unforgeability)."
     }
   ],
   "catalogSelection": {

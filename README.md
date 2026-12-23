@@ -59,14 +59,6 @@ npm install
 npm run dev
 ```
 
-## Related Demos
-
-- [crypto-lab-dilithium-seal](https://systemslibrarian.github.io/crypto-lab-dilithium-seal/) — ML-DSA (FIPS 204), the post-quantum half of the composite.
-- [crypto-lab-ed25519-forge](https://systemslibrarian.github.io/crypto-lab-ed25519-forge/) — Ed25519, the classical half of the composite.
-- [crypto-lab-hybrid-guide](https://systemslibrarian.github.io/crypto-lab-hybrid-guide/) — the same defense-in-depth idea applied to KEMs.
-- [crypto-lab-hybrid-wire](https://systemslibrarian.github.io/crypto-lab-hybrid-wire/) — a hybrid X25519 + ML-KEM-768 key exchange, the KEM counterpart.
-- [crypto-lab-pki-chain](https://systemslibrarian.github.io/crypto-lab-pki-chain/) — X.509 certificate chains, where composite signatures are headed.
-
 ## The Five Exhibits
 
 A plain-language **primer** sits above the exhibits: a one-sentence hook, a dated standards-status note distinguishing the lab's LAMPS draft-16 construction baseline from the TLS draft's pending `TBD7` assignment, and a live **two-lock AND-gate diagram** (message M → classical Ed25519 lock + post-quantum ML-DSA-65 lock → AND gate → ACCEPT/REJECT) that lights green/red from the real verifier's output as you use Exhibits 2 and 3.
@@ -113,11 +105,29 @@ The Playwright gate drives signing, verification, tampering, all four break scen
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **Composite ML-DSA profile.** M. Ounsworth, J. Gray, M. Pala, J. Klaußner, S. Fluhrer. Composite Module-Lattice-Based Digital Signature Algorithm (ML-DSA) for Use in X.509 Public Key Infrastructure. RFC 10073, RFC Editor, 2026. [doi:10.17487/RFC10073](https://doi.org/10.17487/RFC10073). The published composite signature profile referenced by the lab.
+- **Hybrid signature combiners.** N. Bindel, U. Herath, M. McKague, D. Stebila. Transitioning to a Quantum-Resistant Public Key Infrastructure. Post-Quantum Cryptography – PQCrypto 2017, Springer, 2017, pp. 384–405. [doi:10.1007/978-3-319-59879-6_22](https://doi.org/10.1007/978-3-319-59879-6_22). Proposes combiners that join a classical and a post-quantum signature into one hybrid signature, so that a public key infrastructure can move to post-quantum keys; the lab’s Ed25519 + ML-DSA-65 composite, accepted only when both halves verify, is one such hybrid.
 - **ML-DSA component.** National Institute of Standards and Technology (US). Module-lattice-based digital signature standard. FIPS 204, National Institute of Standards and Technology (U.S.), 2024. [doi:10.6028/NIST.FIPS.204](https://doi.org/10.6028/NIST.FIPS.204). The defining standard for the module-lattice signature component.
 - **Ed25519 component.** S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017. [doi:10.17487/RFC8032](https://doi.org/10.17487/RFC8032). The signature-function and encoding reference for the classical component.
 - **SHA-256 function specification.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). Defines SHA-512, used for the message prehash in this lab’s documented composite-signature representative. The composite profile separately determines its prefix, algorithm label, context framing and component verification rules.
+- **Quantum attack behind Scenario 2.** P. W. Shor. Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. SIAM Journal on Computing 26(5), 1997, pp. 1484–1509. [doi:10.1137/S0097539795293172](https://doi.org/10.1137/S0097539795293172). Gives polynomial-time algorithms for factoring and discrete logarithms on a hypothetical quantum computer; Scenario 2 (Q-Day) assumes a machine that runs this attack against Ed25519’s elliptic-curve discrete logarithm while ML-DSA-65 holds.
+- **Quantum cost of breaking a 256-bit elliptic curve.** R. Babbush, A. Zalcman, C. Gidney, M. Broughton, T. Khattar, H. Neven, T. Bergamaschi, J. Drake, D. Boneh. Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations. PRX Quantum 7(3), 031001, 2026. [doi:10.1103/j3xf-bw18](https://doi.org/10.1103/j3xf-bw18). Estimates that Shor’s algorithm breaks the 256-bit elliptic curve discrete logarithm problem on secp256k1 with about 1,200 to 1,450 logical qubits, in minutes on superconducting hardware with fewer than half a million physical qubits; a concrete picture of the machine that Scenario 2 assumes against Ed25519.
+- **Combiners that keep strong unforgeability.** J. Janneck. Bird of Prey: Practical Signature Combiners Preserving Strong Unforgeability. Advances in Cryptology – EUROCRYPT 2026, Springer, 2026, pp. 222–250. [doi:10.1007/978-3-032-25317-0_8](https://doi.org/10.1007/978-3-032-25317-0_8). Builds practical signature combiners that preserve strong unforgeability (SUF-CMA), the property Exhibit 3 says Composite ML-DSA does not keep once one component is compromised.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Dilithium Seal](https://systemslibrarian.github.io/crypto-lab-dilithium-seal/)
+- [Ed25519 Forge](https://systemslibrarian.github.io/crypto-lab-ed25519-forge/)
+- [Hybrid Guide](https://systemslibrarian.github.io/crypto-lab-hybrid-guide/)
+- [Hybrid Wire](https://systemslibrarian.github.io/crypto-lab-hybrid-wire/)
+- [PKI Chain](https://systemslibrarian.github.io/crypto-lab-pki-chain/)
+
+<!-- END GENERATED RELATED DEMOS -->
