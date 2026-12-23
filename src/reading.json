@@ -32,7 +32,7 @@
     "note": "The signature-function and encoding reference for the classical component."
   },
   {
-    "label": "SHA-256 function specification",
+    "label": "SHA-512 prehash specification",
     "citation": "National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015.",
     "doi": "10.6028/NIST.FIPS.180-4",
     "catalogId": "CL18621",
@@ -53,7 +53,7 @@
     "doi": "10.1103/j3xf-bw18",
     "catalogId": "CL5209",
     "checkedUtc": "2026-12-23",
-    "note": "Estimates that Shor’s algorithm breaks the 256-bit elliptic curve discrete logarithm problem on secp256k1 with about 1,200 to 1,450 logical qubits, in minutes on superconducting hardware with fewer than half a million physical qubits; a concrete picture of the machine that Scenario 2 assumes against Ed25519."
+    "note": "Estimates that Shor’s algorithm breaks the 256-bit elliptic curve discrete logarithm problem on secp256k1 with at most 1,200 or 1,450 logical qubits (two trade-offs against gate count), in minutes on superconducting hardware with fewer than half a million physical qubits; a concrete picture of the machine that Scenario 2 assumes against Ed25519."
   },
   {
     "label": "Combiners that keep strong unforgeability",
