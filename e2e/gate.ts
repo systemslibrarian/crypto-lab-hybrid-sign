@@ -139,14 +139,13 @@ export function watchPageErrors(page: Page): string[] {
  * Exactly one banner landmark: the shared bar.
  *
  * This lab renders its hero as a `<header class="cl-hero">` inside
- * `<div id="app" role="main">`, and a `<header>` only implies `banner` when it
- * is not scoped inside sectioning content. `role="main"` on a DIV does not scope
- * it — `index.html`'s `dedupeBanner()` tests `el.closest('main, article, aside,
- * nav, section')`, which is a TAG selector and does not match a role. So the
- * hero is demoted by the explicit `dedupeBanner()` pass rather than by its
- * nesting, and that pass runs after `main.ts` has rendered only because module
- * scripts execute before `DOMContentLoaded`. Asserting the OUTCOME rather than
- * either mechanism means a change to any link in that chain is caught.
+ * `<main id="app">`, and a `<header>` only implies `banner` when it is not
+ * scoped inside sectioning content. Until the shared page layout the hero sat in
+ * `<div id="app" role="main">`, which does NOT scope it (`role="main"` on a DIV
+ * is not the `main` element), so it relied on `index.html`'s `dedupeBanner()`
+ * pass, which runs after `main.ts` has rendered only because module scripts
+ * execute before `DOMContentLoaded`. Asserting the OUTCOME rather than either
+ * mechanism means a change to any link in that chain is caught.
  */
 export async function assertSingleBanner(page: Page): Promise<void> {
   const banners = await page.evaluate(() => {

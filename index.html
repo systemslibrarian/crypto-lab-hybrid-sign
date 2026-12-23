@@ -133,7 +133,9 @@
     else dedupeBanner();
   })();
 </script>
-    <div id="app" role="main"></div>
+    <!-- One content column: the lab (<main id="app">, drawn by main.ts), then Further reading, Related demos and the verse. -->
+    <div class="page-shell">
+    <main id="app"></main>
     <!-- BEGIN GENERATED FURTHER READING -->
 
 <section id="further-reading" aria-labelledby="further-reading-title">
@@ -166,6 +168,10 @@
   </nav>
 
 <!-- END GENERATED RELATED DEMOS -->
+    <footer class="scripture-footer">
+      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+    </footer>
+    </div>
 
 <script type="module" src="/src/main.ts"></script>
   </body>

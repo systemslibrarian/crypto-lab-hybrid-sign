@@ -185,6 +185,16 @@ function renderApp(): void {
   </aside>
 </header>
 
+<nav class="exhibit-strip" aria-label="Exhibits">
+  <ol role="list">
+    <li><a class="exhibit-strip-item" href="#exhibit1"><span class="exhibit-strip-num" aria-hidden="true">01</span> The Composite Keypair</a></li>
+    <li><a class="exhibit-strip-item" href="#exhibit2"><span class="exhibit-strip-num" aria-hidden="true">02</span> Sign and Verify</a></li>
+    <li><a class="exhibit-strip-item" href="#exhibit3"><span class="exhibit-strip-num" aria-hidden="true">03</span> The Break Scenarios</a></li>
+    <li><a class="exhibit-strip-item" href="#exhibit4"><span class="exhibit-strip-num" aria-hidden="true">04</span> Composite vs Single Algorithm</a></li>
+    <li><a class="exhibit-strip-item" href="#exhibit5"><span class="exhibit-strip-num" aria-hidden="true">05</span> Why This Matters for Long-Lived Signatures</a></li>
+  </ol>
+</nav>
+
 <!-- ── Plain-language hook (teaching on-ramp above the standards jargon) ── -->
 <section class="primer" aria-label="What a composite signature is">
   <p class="primer-hook">
@@ -589,25 +599,17 @@ X.509 baseline: id-MLDSA65-Ed25519-SHA512 (LAMPS draft-16)</pre>
     code signing. The scheme is designed for
     the migration period (~2025–2035) while PQ crypto earns decades of cryptanalytic confidence.
   </p>
-</section>
 
-<footer>
-  <p>No backends. All cryptography runs in your browser.</p>
-  <p style="margin-top:0.4rem">
-    <span class="chip">@noble/curves Ed25519</span>
-    <span class="chip">@noble/post-quantum ML-DSA-65</span>
-    <span class="chip">IETF LAMPS draft-16</span>
-    <span class="chip">TLS codepoint pending</span>
-  </p>
-  <p style="margin-top:0.4rem">
-    Related demos:
-    <a href="https://systemslibrarian.github.io/crypto-lab-dilithium-seal/" target="_blank" rel="noreferrer">crypto-lab-dilithium-seal</a>
-    <a href="https://systemslibrarian.github.io/crypto-lab-ed25519-forge/" target="_blank" rel="noreferrer">crypto-lab-ed25519-forge</a>
-    <a href="https://systemslibrarian.github.io/crypto-lab-hybrid-guide/" target="_blank" rel="noreferrer">crypto-lab-hybrid-guide</a>
-    <a href="https://systemslibrarian.github.io/crypto-lab-hybrid-wire/" target="_blank" rel="noreferrer">crypto-lab-hybrid-wire</a>
-    <a href="https://systemslibrarian.github.io/crypto-lab-pki-chain/" target="_blank" rel="noreferrer">crypto-lab-pki-chain</a>
-  </p>
-</footer>
+  <div class="lab-stack">
+    <p>No backends. All cryptography runs in your browser.</p>
+    <p>
+      <span class="chip">@noble/curves Ed25519</span>
+      <span class="chip">@noble/post-quantum ML-DSA-65</span>
+      <span class="chip">IETF LAMPS draft-16</span>
+      <span class="chip">TLS codepoint pending</span>
+    </p>
+  </div>
+</section>
 `;
 }
 
@@ -929,9 +931,39 @@ function verifyAndDisplay(sig: Uint8Array, label: string): void {
   setHtml('verify-panel', html);
 }
 
+/**
+ * The exhibit strip links to each exhibit; mark the one in view with
+ * aria-current so its cell carries the accent underline. The band starts just
+ * under the sticky top bar and covers the upper part of the viewport.
+ */
+function wireExhibitStrip(): void {
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.exhibit-strip-item'));
+  const sections = links
+    .map((a) => document.getElementById(a.hash.slice(1)))
+    .filter((s): s is HTMLElement => s !== null);
+  if (!('IntersectionObserver' in window) || sections.length !== links.length) return;
+  const inView = new Set<Element>();
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) inView.add(entry.target);
+        else inView.delete(entry.target);
+      }
+      const current = sections.findIndex((s) => inView.has(s));
+      links.forEach((a, i) => {
+        if (i === current) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    },
+    { rootMargin: '-76px 0px -55% 0px' }
+  );
+  sections.forEach((s) => observer.observe(s));
+}
+
 // ── Boot ───────────────────────────────────────────────────────────────────
 renderApp();
 wireEvents();
+wireExhibitStrip();
 
 // Boot-time self-test: prove spec-prefix bytes and a full sign/verify/tamper
 // round-trip in the console, so a curious visitor can confirm it's real.
