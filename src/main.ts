@@ -1,4 +1,5 @@
 import './style.css';
+import { mountHybridSignChallenge } from './student-challenge';
 import {
   generateCompositeKeyPair,
   compositeSign,
@@ -192,6 +193,7 @@ function renderApp(): void {
     <li><a class="exhibit-strip-item" href="#exhibit3"><span class="exhibit-strip-num" aria-hidden="true">03</span> The Break Scenarios</a></li>
     <li><a class="exhibit-strip-item" href="#exhibit4"><span class="exhibit-strip-num" aria-hidden="true">04</span> Composite vs Single Algorithm</a></li>
     <li><a class="exhibit-strip-item" href="#exhibit5"><span class="exhibit-strip-num" aria-hidden="true">05</span> Why This Matters for Long-Lived Signatures</a></li>
+    <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">06</span> Challenge</a></li>
   </ol>
 </nav>
 
@@ -610,6 +612,8 @@ X.509 baseline: id-MLDSA65-Ed25519-SHA512 (LAMPS draft-16)</pre>
     </p>
   </div>
 </section>
+
+<section id="challenge" aria-label="Challenge"></section>
 `;
 }
 
@@ -964,6 +968,7 @@ function wireExhibitStrip(): void {
 renderApp();
 wireEvents();
 wireExhibitStrip();
+mountHybridSignChallenge(document.getElementById('challenge')!);
 
 // Boot-time self-test: prove spec-prefix bytes and a full sign/verify/tamper
 // round-trip in the console, so a curious visitor can confirm it's real.

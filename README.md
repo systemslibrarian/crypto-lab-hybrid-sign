@@ -35,6 +35,29 @@ TLS 1.3 proposal: `mldsa65_ed25519_sha512 (TBD7; no assigned codepoint)`
 
 Generate a composite keypair with its Ed25519 and ML-DSA-65 component keys side by side, sign and verify a message (building the `M′ = Prefix ‖ Label ‖ len(ctx) ‖ ctx ‖ SHA-512(M)` representative and signing with both algorithms), then run the four break scenarios live. Each scenario builds a genuine forgery over *your* message plus the attacker's addition, under *your* context: halves the attacker has broken are signed with the live key so they genuinely verify, halves they have not are signed with a key pair the attacker generates for themselves — the strongest move actually available without the key — and the assembled signature goes to the real verifier. Every ✓/✗, the accept/reject line, and the sentence naming which half caught the forgery are read off `compositeVerify`'s output rather than off which button you pressed. Scenario 0 runs the same attack with nothing broken, so you can see both halves reject. A side-by-side panel compares composite vs single-algorithm size and security, with TLS/SSH/X.509 deployment context.
 
+## Challenge: Predict Which Forgeries Pass
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-hybrid-sign/#challenge) lets students write and run Python in the page. It has one exercise, at advanced level.
+
+| The program receives | It must return |
+| --- | --- |
+| the component keys that an attacker recovered from four signers, six published signatures, and six targets, each with a signer, a message and a context | a list of six answers, in the order of the targets: `True` if the attacker can build an accepted signature that the signer never made |
+
+A game is won only when all answers agree with the lab. The lab computes no outcome before it has the answers. It then makes all keys and signatures with the same composite code as the exhibits. The attacker makes new halves with the keys it has, copies halves from the published signatures, and hands the best pair to the real verifier.
+
+| Program | Predicted wins | Why |
+| --- | --- | --- |
+| The worked solution | every game | With both keys of a signer every target passes. With one key only a message and context that this signer already signed passes, because the other half can be copied. |
+| The starter, which answers `False` for every target | none | In every game at least two targets can be forged. |
+| A program that always asks for both keys | none | Every scenario has a target that passes with one recovered key and one copied half. |
+| The best guess without the scenario | 1 in 50 | The answers are drawn first. The 50 lists with at least two `True` and two `False` are equally likely. |
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. The result is about keys that the attacker already has. It does not say how hard it is to recover one, and it does not test ML-DSA-65 or Ed25519.
+
+The rules of the game are in `src/challenge/which-forgeries-pass.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `hybrid-sign-python-kit.zip`, which plays the same game on your own computer. It needs Python 3.10 or newer and nothing else, so a small stand-in takes the place of ML-DSA-65. Its source is in [`python/`](python/), with its own [README](python/README.md).
+
 ## What Can Go Wrong
 
 **Security scope:** The break scenarios test **new-message forgery** (EUF-CMA). Strong unforgeability (SUF-CMA) also forbids a different valid signature for a message already signed. These independently verified component signatures do not preserve that stronger guarantee when a component is compromised: an attacker can reuse the intact signature and replace the compromised component on the same message. This does not authorize a different message. See [RFC 10073 §9.2.2](https://www.rfc-editor.org/rfc/rfc10073.html#section-9.2.2) and the [CFRG chairs' discussion of 14 October 2026](https://mailarchive.ietf.org/arch/msg/cfrg/HaPTmTOFZSBSjw1vbhXCeya0tH8/). That discussion is not an adoption call or a final standard. Applications requiring SUF-CMA should not use Composite ML-DSA.
@@ -59,7 +82,7 @@ npm install
 npm run dev
 ```
 
-## The Five Exhibits
+## The Exhibits
 
 A plain-language **primer** sits above the exhibits: a one-sentence hook, a dated standards-status note distinguishing the lab's LAMPS draft-16 construction baseline from the TLS draft's pending `TBD7` assignment, and a live **two-lock AND-gate diagram** (message M → classical Ed25519 lock + post-quantum ML-DSA-65 lock → AND gate → ACCEPT/REJECT) that lights green/red from the real verifier's output as you use Exhibits 2 and 3.
 
@@ -68,6 +91,7 @@ A plain-language **primer** sits above the exhibits: a one-sentence hook, a date
 3. **Break Scenarios** — A "why Shor breaks one but not the other" aside (elliptic-curve discrete log vs module lattices) precedes four simulations: a baseline attempt with nothing broken (both halves catch it), the ML-DSA lattice break (Ed25519 catches it), the quantum break of Ed25519 (ML-DSA catches it), and the residual double break (composite forged). All four are one code path: only *which signing key each half is forged with* varies. Halves the attacker has broken are signed with the live key so they genuinely verify; halves they have not are signed with the attacker's own freshly generated key. The forgery is over your current message and context — so the `ctx` binding is exercised — and each run also re-signs that forged message honestly to confirm a rejection is the forgery failing rather than the harness. Every ✓/✗ and every verdict sentence is derived from `compositeVerify`'s output. Nothing is narrated or faked.
 4. **Composite vs Single Algorithm** — Side-by-side size and security comparison; TLS/SSH/X.509 deployment context
 5. **Why This Matters** — The 25-year threat model, the crypto-lab story arc (KEMs + signatures), real-world deployment status
+6. **Challenge** — Students write Python that predicts which signatures an attacker with some of the keys can forge, and then measure it. See [the Challenge](#challenge-predict-which-forgeries-pass)
 
 ## Stack
 
@@ -87,6 +111,13 @@ npm run test:a11y
 Vitest unit tests covering: spec prefix/label/size constants, the `Prefix ‖ Label ‖ len(ctx) ‖ ctx ‖ SHA-512(M)` message representative (including the 255-byte context guard), clean round-trip, context binding, message binding, wrong-length rejection, per-component tamper detection, and the break scenarios (the no-break baseline is caught by both halves, both single breaks reject, the double break is genuinely forged and re-verifies on the exact bytes produced, and a forgery is bound to its context and its keypair). A same-message regression replaces only the compromised ML-DSA component, retains the original Ed25519 bytes, and checks acceptance for the original message plus rejection for a new message or context. A boot-time self-test also logs a sign/verify/tamper round-trip to the browser console.
 
 The Playwright gate drives signing, verification, tampering, all four break scenarios, reflow and accessibility states. It also checks that the rendered standards note and this README describe the TLS assignment as pending, link the primary IETF/IANA sources, and contain no claim that the former numeric values are assigned.
+
+The Challenge adds:
+
+- 12 unit tests: scenarios worked out by hand and run with the lab's own code, the win and lose check, fresh scenarios, and every refused answer.
+- 15 tests of the Python kit, which run with `npm test` and need only Python 3.10 or newer.
+- 13 browser tests that run real Python in the page, with an axe check of the finished panel at three widths.
+- `npm run test:challenge-mutations`, which makes 5 deliberate mistakes in the rules, one at a time, and requires a named test to fail for each. The record is `mutation-evidence-challenge.json`.
 
 ## The crypto-lab Suite
 

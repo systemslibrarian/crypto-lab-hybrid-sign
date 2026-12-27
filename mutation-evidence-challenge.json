@@ -1,0 +1,40 @@
+{
+  "recordedAt": "2026-12-27T21:58:25.658Z",
+  "testFile": "src/challenge",
+  "sourceSha256": "db84dd74e10d94cd0bab3bed8529f8d887b338c6851ac4f5d96d3199df6d58b0",
+  "baselineArtifactSha256": "982f5d5060be384d4c3539a63b846685c51f22b7593c9b6db68a9fda59a5b9f3",
+  "restoredArtifactSha256": "982f5d5060be384d4c3539a63b846685c51f22b7593c9b6db68a9fda59a5b9f3",
+  "mutations": [
+    {
+      "name": "a game with a wrong prediction is won",
+      "file": "src/challenge/scenario-game.ts",
+      "artifactSha256": "a06ea95a3c91f61d9d05b71db25f22070a70194c472d811352fd88455d6a390e",
+      "failedTest": "is won only when every prediction is right"
+    },
+    {
+      "name": "a wrong prediction counts as right",
+      "file": "src/challenge/scenario-game.ts",
+      "artifactSha256": "f3be4d718535bc901d0cebf766bf4ff213b6f053dca9ef16df57b023624cfd17",
+      "failedTest": "is won only when every prediction is right"
+    },
+    {
+      "name": "a signature that was already published counts as a forgery",
+      "file": "src/challenge/which-forgeries-pass.ts",
+      "artifactSha256": "7a12b3c8373eaa233ad3dfd10c930c2bbd48dc8c5a108c2ec376ae590b0fe7f4",
+      "failedTest": "reproduces every scenario that was worked out by hand, with real signatures"
+    },
+    {
+      "name": "the attacker never copies a half",
+      "file": "src/challenge/which-forgeries-pass.ts",
+      "artifactSha256": "0302b35473c6f05cc49fb88123174fdf2b6ed1b44885eb51183aa03e759a47c1",
+      "failedTest": "reproduces every scenario that was worked out by hand, with real signatures"
+    },
+    {
+      "name": "the attacker uses the signer's key without recovering it",
+      "file": "src/challenge/which-forgeries-pass.ts",
+      "artifactSha256": "f78587b4d3f66d57bb3404d3ed4cbf5eb6e147288206848b9cedbf2fd3332dbe",
+      "failedTest": "reproduces every scenario that was worked out by hand, with real signatures"
+    }
+  ],
+  "allKilled": true
+}

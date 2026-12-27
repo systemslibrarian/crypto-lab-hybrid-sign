@@ -1,17 +1,19 @@
 {
   "name": "crypto-lab-hybrid-sign",
   "version": "1.0.0",
-  "description": "Browser-based PQ/T composite signature demo \u2014 Ed25519 + ML-DSA-65",
+  "description": "Browser-based PQ/T composite signature demo — Ed25519 + ML-DSA-65",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "npm run reading:check && tsc && vite build",
     "preview": "vite preview",
-    "test": "vitest run",
+    "test": "npm run test:python && vitest run",
+    "test:python": "python3 -B -m unittest discover -s python/tests",
     "test:watch": "vitest",
     "test:a11y": "playwright test",
     "reading:write": "node scripts/reading-sync.mjs write",
-    "reading:check": "node scripts/reading-sync.mjs check"
+    "reading:check": "node scripts/reading-sync.mjs check",
+    "test:challenge-mutations": "node scripts/check-challenge-mutations.mjs"
   },
   "repository": {
     "type": "git",
@@ -27,6 +29,7 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
+    "crypto-lab-hidden-bit": "github:systemslibrarian/crypto-lab-hidden-bit#b70969fc88ded0ca8c983a9d1874f720072fbbd8",
     "typescript": "^7.1.2",
     "vite": "^8.4.4",
     "vitest": "^5.1.2"

@@ -251,8 +251,8 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   await expect(page.locator('#mech-state-pq')).toHaveText('awaiting verify');
   await expect(page.locator('#mech-out-label')).toHaveText('ACCEPT / REJECT');
 
-  // Both disclosures ship shut.
-  await expect(page.locator('details')).toHaveCount(2);
+  // Both disclosures of the exhibits ship shut, and so do those of the Challenge panel.
+  await expect(page.locator('details:not(#challenge details)')).toHaveCount(2);
   await expect(page.locator('details[open]')).toHaveCount(0);
 
   await settle(page);

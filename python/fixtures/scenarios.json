@@ -1,0 +1,528 @@
+{
+ "about": "Scenarios with answers worked out by hand. The page and the kit both have to reproduce them.",
+ "scenarios": [
+  {
+   "why": "No key is recovered. Handing in an old signature again gives nothing new, and nothing else passes.",
+   "recovered": [],
+   "signatures": [
+    {
+     "signer": "A",
+     "message": "M1",
+     "context": "orders"
+    },
+    {
+     "signer": "B",
+     "message": "M2",
+     "context": "reports"
+    },
+    {
+     "signer": "C",
+     "message": "M3",
+     "context": "orders"
+    }
+   ],
+   "targets": [
+    {
+     "target": "T1",
+     "signer": "A",
+     "message": "M1",
+     "context": "orders"
+    },
+    {
+     "target": "T2",
+     "signer": "B",
+     "message": "M2",
+     "context": "reports"
+    },
+    {
+     "target": "T3",
+     "signer": "C",
+     "message": "M3",
+     "context": "orders"
+    },
+    {
+     "target": "T4",
+     "signer": "A",
+     "message": "M2",
+     "context": "orders"
+    },
+    {
+     "target": "T5",
+     "signer": "B",
+     "message": "M1",
+     "context": "reports"
+    },
+    {
+     "target": "T6",
+     "signer": "C",
+     "message": "M3",
+     "context": "reports"
+    }
+   ],
+   "accepted": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "why": "One key of every signer is recovered, but every target is a message that was never signed for that context. The intact half stops the attacker each time.",
+   "recovered": [
+    {
+     "signer": "A",
+     "component": "ML-DSA-65"
+    },
+    {
+     "signer": "B",
+     "component": "Ed25519"
+    },
+    {
+     "signer": "C",
+     "component": "ML-DSA-65"
+    }
+   ],
+   "signatures": [
+    {
+     "signer": "A",
+     "message": "M1",
+     "context": "orders"
+    },
+    {
+     "signer": "B",
+     "message": "M2",
+     "context": "reports"
+    },
+    {
+     "signer": "C",
+     "message": "M3",
+     "context": "orders"
+    }
+   ],
+   "targets": [
+    {
+     "target": "T1",
+     "signer": "A",
+     "message": "M2",
+     "context": "orders"
+    },
+    {
+     "target": "T2",
+     "signer": "B",
+     "message": "M1",
+     "context": "reports"
+    },
+    {
+     "target": "T3",
+     "signer": "C",
+     "message": "M1",
+     "context": "orders"
+    },
+    {
+     "target": "T4",
+     "signer": "A",
+     "message": "M3",
+     "context": "reports"
+    },
+    {
+     "target": "T5",
+     "signer": "B",
+     "message": "M3",
+     "context": "orders"
+    },
+    {
+     "target": "T6",
+     "signer": "C",
+     "message": "M2",
+     "context": "reports"
+    }
+   ],
+   "accepted": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "why": "Both keys of every signer are recovered. The attacker makes both halves, whether the message was signed before or not.",
+   "recovered": [
+    {
+     "signer": "A",
+     "component": "ML-DSA-65"
+    },
+    {
+     "signer": "A",
+     "component": "Ed25519"
+    },
+    {
+     "signer": "B",
+     "component": "ML-DSA-65"
+    },
+    {
+     "signer": "B",
+     "component": "Ed25519"
+    },
+    {
+     "signer": "C",
+     "component": "ML-DSA-65"
+    },
+    {
+     "signer": "C",
+     "component": "Ed25519"
+    }
+   ],
+   "signatures": [
+    {
+     "signer": "A",
+     "message": "M1",
+     "context": "orders"
+    },
+    {
+     "signer": "B",
+     "message": "M2",
+     "context": "reports"
+    }
+   ],
+   "targets": [
+    {
+     "target": "T1",
+     "signer": "A",
+     "message": "M1",
+     "context": "orders"
+    },
+    {
+     "target": "T2",
+     "signer": "B",
+     "message": "M2",
+     "context": "reports"
+    },
+    {
+     "target": "T3",
+     "signer": "C",
+     "message": "M3",
+     "context": "orders"
+    },
+    {
+     "target": "T4",
+     "signer": "A",
+     "message": "M2",
+     "context": "reports"
+    },
+    {
+     "target": "T5",
+     "signer": "B",
+     "message": "M1",
+     "context": "orders"
+    },
+    {
+     "target": "T6",
+     "signer": "C",
+     "message": "M1",
+     "context": "reports"
+    }
+   ],
+   "accepted": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "why": "Only the ML-DSA-65 key of A is recovered. T1 was signed before, so the old Ed25519 half fits again. T2 has another context and T3 another message. For B and C the attacker has no key.",
+   "recovered": [
+    {
+     "signer": "A",
+     "component": "ML-DSA-65"
+    }
+   ],
+   "signatures": [
+    {
+     "signer": "A",
+     "message": "M1",
+     "context": "orders"
+    },
+    {
+     "signer": "B",
+     "message": "M1",
+     "context": "orders"
+    }
+   ],
+   "targets": [
+    {
+     "target": "T1",
+     "signer": "A",
+     "message": "M1",
+     "context": "orders"
+    },
+    {
+     "target": "T2",
+     "signer": "A",
+     "message": "M1",
+     "context": "reports"
+    },
+    {
+     "target": "T3",
+     "signer": "A",
+     "message": "M2",
+     "context": "orders"
+    },
+    {
+     "target": "T4",
+     "signer": "B",
+     "message": "M1",
+     "context": "orders"
+    },
+    {
+     "target": "T5",
+     "signer": "B",
+     "message": "M1",
+     "context": "reports"
+    },
+    {
+     "target": "T6",
+     "signer": "C",
+     "message": "M1",
+     "context": "orders"
+    }
+   ],
+   "accepted": [
+    true,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "why": "Only the Ed25519 key of B is recovered. T1 was signed before, so the old ML-DSA-65 half fits again. T2 has another context and T3 another message. For A and C the attacker has no key.",
+   "recovered": [
+    {
+     "signer": "B",
+     "component": "Ed25519"
+    }
+   ],
+   "signatures": [
+    {
+     "signer": "B",
+     "message": "M2",
+     "context": "reports"
+    },
+    {
+     "signer": "A",
+     "message": "M2",
+     "context": "reports"
+    }
+   ],
+   "targets": [
+    {
+     "target": "T1",
+     "signer": "B",
+     "message": "M2",
+     "context": "reports"
+    },
+    {
+     "target": "T2",
+     "signer": "B",
+     "message": "M2",
+     "context": "orders"
+    },
+    {
+     "target": "T3",
+     "signer": "B",
+     "message": "M3",
+     "context": "reports"
+    },
+    {
+     "target": "T4",
+     "signer": "A",
+     "message": "M2",
+     "context": "reports"
+    },
+    {
+     "target": "T5",
+     "signer": "A",
+     "message": "M3",
+     "context": "reports"
+    },
+    {
+     "target": "T6",
+     "signer": "C",
+     "message": "M2",
+     "context": "reports"
+    }
+   ],
+   "accepted": [
+    true,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "why": "Halves of two signers do not fit together. The attacker has the ML-DSA-65 key of A and the Ed25519 key of B. Only T2 passes, because B itself signed that message for that context.",
+   "recovered": [
+    {
+     "signer": "A",
+     "component": "ML-DSA-65"
+    },
+    {
+     "signer": "B",
+     "component": "Ed25519"
+    }
+   ],
+   "signatures": [
+    {
+     "signer": "B",
+     "message": "M1",
+     "context": "orders"
+    }
+   ],
+   "targets": [
+    {
+     "target": "T1",
+     "signer": "A",
+     "message": "M1",
+     "context": "orders"
+    },
+    {
+     "target": "T2",
+     "signer": "B",
+     "message": "M1",
+     "context": "orders"
+    },
+    {
+     "target": "T3",
+     "signer": "A",
+     "message": "M1",
+     "context": "reports"
+    },
+    {
+     "target": "T4",
+     "signer": "B",
+     "message": "M1",
+     "context": "reports"
+    },
+    {
+     "target": "T5",
+     "signer": "C",
+     "message": "M1",
+     "context": "orders"
+    },
+    {
+     "target": "T6",
+     "signer": "C",
+     "message": "M2",
+     "context": "reports"
+    }
+   ],
+   "accepted": [
+    false,
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "why": "All ways together. A lost both keys, B lost one and C lost the other. T1 is a message that A never signed. T2, T3 and T4 were signed before. T5 and T6 were signed only for the other context.",
+   "recovered": [
+    {
+     "signer": "A",
+     "component": "ML-DSA-65"
+    },
+    {
+     "signer": "A",
+     "component": "Ed25519"
+    },
+    {
+     "signer": "B",
+     "component": "ML-DSA-65"
+    },
+    {
+     "signer": "C",
+     "component": "Ed25519"
+    }
+   ],
+   "signatures": [
+    {
+     "signer": "B",
+     "message": "M1",
+     "context": "orders"
+    },
+    {
+     "signer": "C",
+     "message": "M2",
+     "context": "reports"
+    },
+    {
+     "signer": "A",
+     "message": "M3",
+     "context": "orders"
+    },
+    {
+     "signer": "B",
+     "message": "M2",
+     "context": "orders"
+    }
+   ],
+   "targets": [
+    {
+     "target": "T1",
+     "signer": "A",
+     "message": "M1",
+     "context": "reports"
+    },
+    {
+     "target": "T2",
+     "signer": "A",
+     "message": "M3",
+     "context": "orders"
+    },
+    {
+     "target": "T3",
+     "signer": "B",
+     "message": "M1",
+     "context": "orders"
+    },
+    {
+     "target": "T4",
+     "signer": "C",
+     "message": "M2",
+     "context": "reports"
+    },
+    {
+     "target": "T5",
+     "signer": "B",
+     "message": "M2",
+     "context": "reports"
+    },
+    {
+     "target": "T6",
+     "signer": "C",
+     "message": "M2",
+     "context": "orders"
+    }
+   ],
+   "accepted": [
+    true,
+    true,
+    true,
+    true,
+    false,
+    false
+   ]
+  }
+ ]
+}
