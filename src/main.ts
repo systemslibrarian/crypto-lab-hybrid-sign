@@ -526,7 +526,7 @@ function renderApp(): void {
       <tr><th scope="row">Signature</th><td class="ed-col">64 B</td><td class="pq-col">3,309 B</td><td class="comp-col">${COMPOSITE_SIG_BYTES} B</td></tr>
       <tr><th scope="row">Classical security</th><td class="ed-col">128 bits</td><td class="pq-col">Category 3 (claimed, FIPS 204)</td><td class="comp-col">At least Category 3 (both must be forged)</td></tr>
       <tr><th scope="row">PQ security</th><td class="ed-col" style="color:var(--danger)">0 (broken by Shor)</td><td class="pq-col">Category 3 (claimed, FIPS 204)</td><td class="comp-col">Category 3 (claimed; ML-DSA-65 alone)</td></tr>
-      <tr><th scope="row">Survives single break</th><td class="ed-col" style="color:var(--danger)">No</td><td class="pq-col" style="color:var(--danger)">No</td><td class="comp-col" style="color:var(--success)"><strong>Yes</strong></td></tr>
+      <tr><th scope="row">Survives single break</th><td class="ed-col" style="color:var(--danger)">No</td><td class="pq-col" style="color:var(--danger)">No</td><td class="comp-col" style="color:var(--success)"><strong>Yes</strong>, for new messages</td></tr>
       <tr><th scope="row">Standardization</th><td class="ed-col">RFC 8032</td><td class="pq-col">FIPS 204</td><td class="comp-col">RFC 10073 published; demo uses draft-16</td></tr>
     </tbody>
   </table>

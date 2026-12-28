@@ -201,7 +201,7 @@ export async function attack({ recovered, signatures, targets }: Scenario): Prom
 
 function explain(target: string, signer: string, pq: string, ed: string, accepted: boolean, isNew: boolean): string {
   if (accepted && !isNew) {
-    return `The only signature that the verifier accepts for ${target} is the one that signer ${signer} made, so the attacker has nothing new.`;
+    return `The only signature for ${target} that the attacker has and the verifier accepts is the one that signer ${signer} made, so the attacker has nothing new.`;
   }
   if (accepted && pq === 'made' && ed === 'made') {
     return `The verifier accepted a signature for ${target}. Both halves were made with recovered keys of signer ${signer}.`;

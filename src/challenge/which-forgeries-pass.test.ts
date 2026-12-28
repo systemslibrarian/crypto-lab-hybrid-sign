@@ -110,7 +110,7 @@ describe('Which forgeries pass Challenge', () => {
       'The verifier accepted a new signature for T1. The Ed25519 half was made with the recovered key, and the ML-DSA-65 half was copied from a signature that signer A made for the same message and context.',
       'The verifier rejected everything that the attacker built for T2, because no ML-DSA-65 half was valid for this message and context.',
       'The verifier accepted a signature for T3. Both halves were made with recovered keys of signer B.',
-      'The only signature that the verifier accepts for T4 is the one that signer C made, so the attacker has nothing new.',
+      'The only signature for T4 that the attacker has and the verifier accepts is the one that signer C made, so the attacker has nothing new.',
       'The verifier rejected everything that the attacker built for T5, because neither half was valid for this message and context.',
     ]);
     expect(outcomes[0]!.evidence).toEqual({ mldsa_half: 'copied', ed25519_half: 'made', pairs_tried: 3 });

@@ -3,8 +3,8 @@
 Your job is to predict for which targets the attacker can build a signature that the verifier accepts.
 
 This file is a separate Python version of the game on the page. The message representative, SHA-512 and
-Ed25519 are real here, written out in plain Python. ML-DSA-65 is not part of the Python standard
-library, so an HMAC-SHA-256 tag with a random salt takes its place. It fits only one key and one
+Ed25519 are real here, and Ed25519 is written out in plain Python. ML-DSA-65 is not part of the Python
+standard library, so an HMAC-SHA-256 tag with a random salt takes its place. It fits only one key and one
 message, as an ML-DSA-65 signature does, but whoever can check such a tag could also make one. In this
 game only the verifier checks, so what the attacker can build is the same as on the page.
 """
@@ -242,7 +242,7 @@ def _outcome(one, success, accepted, halves, tries):
         return Outcome(True, f"The verifier accepted a new signature for {name}. The {made} half was made with the recovered key, and the "
                              f"{copied} half was copied from a signature that signer {signer} made for the same message and context.")
     if accepted:
-        return Outcome(False, f"The only signature that the verifier accepts for {name} is the one that signer {signer} made, "
+        return Outcome(False, f"The only signature for {name} that the attacker has and the verifier accepts is the one that signer {signer} made, "
                               "so the attacker has nothing new.")
     missing = [component for component, half in zip(COMPONENTS, halves) if half is None]
     reason = f"no {missing[0]} half" if len(missing) == 1 else "neither half"
